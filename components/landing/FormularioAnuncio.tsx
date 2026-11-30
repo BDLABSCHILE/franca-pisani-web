@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { medir } from "@/lib/medicion";
 import { submitLandingAction, type LandingResult } from "@/lib/landing/submit-action";
 import { HONEYPOT_FIELD, TIMESTAMP_FIELD } from "@/lib/anti-spam";
 import { cn } from "@/lib/utils/cn";
+import { isValidRut } from "@/lib/utils/rut";
 
 const PRODUCTOS = ["Poleras", "Polerones", "Chaquetas", "Camisas", "Jockeys", "Polar", "Pantalones", "Otro"];
 
@@ -45,6 +46,7 @@ export function FormularioAnuncio() {
       <Campo label="Celular" name="phone" type="tel" required autoComplete="tel" placeholder="+56 9 1234 5678" error={e.phone} />
       <Campo label="Email" name="email" type="email" required autoComplete="email" error={e.email} />
       <Campo label="Empresa" name="company" required autoComplete="organization" error={e.company} />
+      <CampoRut />
 
       <label className="block">
         <span className="text-[10px] uppercase tracking-[0.2em] text-rpc-text/60">¿Qué quieres cotizar?</span>
@@ -91,6 +93,21 @@ function Campo({ label, name, type = "text", required, autoComplete, placeholder
         className={cn("mt-2 block w-full border-b bg-transparent py-2 font-rpc-body text-sm normal-case tracking-normal text-rpc-text placeholder:text-rpc-text/30 focus:outline-none",
           error ? "border-rpc-error focus:border-rpc-error" : "border-rpc-border focus:border-rpc-text")} />
       {error && <span className="mt-1 block text-[11px] text-rpc-error">{error}</span>}
+    </label>
+  );
+}
+
+/** RUT de la empresa, opcional (30-11-2026). La validación es solo un aviso: nunca bloquea el envío. */
+function CampoRut() {
+  const [aviso, setAviso] = useState(false);
+  return (
+    <label className="block sm:col-span-2">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-rpc-text/60">RUT de la empresa (opcional, para tu cotización)</span>
+      <input type="text" name="rut" inputMode="text" autoComplete="off" placeholder="76.123.456-7" maxLength={20}
+        onBlur={(ev) => { const v = ev.currentTarget.value.trim(); setAviso(Boolean(v) && !isValidRut(v)); }}
+        onChange={() => aviso && setAviso(false)}
+        className="mt-2 block w-full border-b border-rpc-border bg-transparent py-2 font-rpc-body text-sm normal-case tracking-normal text-rpc-text placeholder:text-rpc-text/30 focus:border-rpc-text focus:outline-none sm:max-w-[calc(50%-1rem)]" />
+      {aviso && <span className="mt-1 block text-[11px] text-rpc-text/60">Revisa el RUT, parece que falta un dígito. Igual puedes enviar.</span>}
     </label>
   );
 }

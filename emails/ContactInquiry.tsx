@@ -13,6 +13,8 @@ export type ContactInquiryProps = {
   name: string;
   email: string;
   company: string | null;
+  /** RUT de la empresa (formulario de anuncios, opcional desde 30-11-2026). */
+  rut?: string | null;
   phone: string | null;
   message: string;
   submittedAt: Date;
@@ -33,6 +35,7 @@ export function ContactInquiry({
   name,
   email,
   company,
+  rut = null,
   phone,
   message,
   submittedAt,
@@ -139,6 +142,7 @@ export function ContactInquiry({
                               link={`mailto:${email}`}
                             />
                             {company && <Row label="Empresa" value={company} />}
+                            {rut && <Row label="RUT" value={rut} />}
                             {phone && (
                               <Row
                                 label="Teléfono"
