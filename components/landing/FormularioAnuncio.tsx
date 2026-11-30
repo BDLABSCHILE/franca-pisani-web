@@ -107,7 +107,7 @@ function CampoRut() {
         onBlur={(ev) => { const v = ev.currentTarget.value.trim(); setAviso(Boolean(v) && !isValidRut(v)); }}
         onChange={() => aviso && setAviso(false)}
         className="mt-2 block w-full border-b border-rpc-border bg-transparent py-2 font-rpc-body text-sm normal-case tracking-normal text-rpc-text placeholder:text-rpc-text/30 focus:border-rpc-text focus:outline-none sm:max-w-[calc(50%-1rem)]" />
-      {aviso && <span className="mt-1 block text-[11px] text-rpc-text/60">Revisa el RUT, parece que falta un dígito. Igual puedes enviar.</span>}
+      {aviso && <span className="mt-1 block text-[11px] text-rpc-text/60">Revisa el RUT: el dígito verificador no calza. Igual puedes enviar.</span>}
     </label>
   );
 }
